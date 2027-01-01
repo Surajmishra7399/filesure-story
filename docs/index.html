@@ -1,77 +1,108 @@
 <!doctype html>
 <html lang="en-IN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Read the story of Tarangini Packaging across nine financial years, with source filings and data checks. A FileSure take-home using fictional data.">
-  <title>Company story · FileSure</title>
-  <link rel="icon" href="./mark.svg">
-  <link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to report</a>
-  <header><div class="wrap nav">
-    <a class="brand" href="./"><img src="./mark.svg" width="32" height="32" alt="">FileSure</a>
-    <span class="crumb">Company story</span>
-    <div class="actions">
-      <button id="source" class="btn"><i data-icon="code"></i>Source data</button>
-      <button id="print" class="btn primary" aria-label="Print report"><i data-icon="print"></i><span>Print report</span></button>
-    </div>
-  </div></header>
-  <main class="wrap" id="main">
-    <div id="loading" role="status">Reading filings…</div>
-    <div id="report" hidden>
-      <section class="intro" aria-labelledby="name">
-        <div class="avatar"><i data-icon="box"></i></div>
-        <div class="identity"><h1 id="name"></h1><div class="meta" id="meta"></div></div>
-        <button class="notesBtn" id="notes"><i data-icon="shield"></i>Data notes <b id="noteCount"></b><i data-icon="right"></i></button>
-      </section>
-      <div class="dashboard">
-        <section class="panel financial" aria-labelledby="financial">
-          <div class="flex"><h2 id="financial">Financial performance</h2>
-            <div class="switch" role="group" aria-label="Financial view">
-              <button aria-pressed="true" id="chartBtn" aria-label="Chart" title="Chart"><i data-icon="chart"></i></button>
-              <button aria-pressed="false" id="tableBtn" aria-label="Table" title="Table"><i data-icon="table"></i></button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Read the story of Tarangini Packaging across nine financial years, with source filings and data checks. A FileSure take-home using fictional data."
+    />
+    <title>Company story · FileSure</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to report</a>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="./"><img src="./mark.svg" width="32" height="32" alt="" />FileSure</a>
+        <span class="crumb">Company story</span>
+        <div class="actions">
+          <button id="source" class="btn"><i data-icon="code"></i>Source data</button>
+          <button id="print" class="btn primary" aria-label="Print report">
+            <i data-icon="print"></i><span>Print report</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div id="loading" role="status">Reading filings…</div>
+      <div id="report" hidden>
+        <section class="intro" aria-labelledby="name">
+          <div class="avatar"><i data-icon="box"></i></div>
+          <div class="identity">
+            <h1 id="name"></h1>
+            <div class="meta" id="meta"></div>
+          </div>
+          <button class="notesBtn" id="notes">
+            <i data-icon="shield"></i>Data notes <b id="noteCount"></b><i data-icon="right"></i>
+          </button>
+        </section>
+        <div class="dashboard">
+          <section class="panel financial" aria-labelledby="financial">
+            <div class="flex">
+              <h2 id="financial">Financial performance</h2>
+              <div class="switch" role="group" aria-label="Financial view">
+                <button aria-pressed="true" id="chartBtn" aria-label="Chart" title="Chart">
+                  <i data-icon="chart"></i>
+                </button>
+                <button aria-pressed="false" id="tableBtn" aria-label="Table" title="Table">
+                  <i data-icon="table"></i>
+                </button>
+              </div>
+            </div>
+            <div id="graph">
+              <div id="metrics"></div>
+              <div id="plot"></div>
+              <div id="legend"></div>
+            </div>
+            <div id="table" hidden></div>
+          </section>
+          <aside class="brief" aria-labelledby="briefTitle">
+            <div class="eyebrow"><i data-icon="book"></i>The story in brief</div>
+            <h2 id="briefTitle"></h2>
+            <p id="summary"></p>
+            <img src="./packaging.svg" alt="" width="470" height="170" />
+          </aside>
+        </div>
+        <section class="timeline" aria-labelledby="timelineTitle">
+          <div class="flex toolbar">
+            <h2 id="timelineTitle">Year by year</h2>
+            <div class="controls">
+              <label
+                ><i data-icon="filter"></i
+                ><select id="filter" aria-label="Filter years">
+                  <option value="all">All years</option>
+                  <option value="issues">Flagged years</option>
+                  <option value="people">Directors</option>
+                  <option value="capital">Funding</option>
+                  <option value="loss">Losses</option></select
+                ><i data-icon="down"></i
+              ></label>
+              <button id="order" class="btn"><i data-icon="sort"></i><span>Newest first</span></button>
             </div>
           </div>
-          <div id="graph">
-            <div id="metrics"></div>
-            <div id="plot"></div>
-            <div id="legend"></div>
-          </div>
-          <div id="table" hidden></div>
+          <div class="panel" id="years"></div>
         </section>
-        <aside class="brief" aria-labelledby="briefTitle">
-          <div class="eyebrow"><i data-icon="book"></i>The story in brief</div>
-          <h2 id="briefTitle"></h2>
-          <p id="summary"></p>
-          <img src="./packaging.svg" alt="" width="470" height="170">
-        </aside>
+        <div id="printNotes"></div>
+        <footer>
+          <span id="disclaimer"></span><span>FY runs April to March · L = lakh · Cr = crore</span>
+        </footer>
       </div>
-      <section class="timeline" aria-labelledby="timelineTitle">
-        <div class="flex toolbar"><h2 id="timelineTitle">Year by year</h2>
-          <div class="controls">
-            <label><i data-icon="filter"></i><select id="filter" aria-label="Filter years">
-              <option value="all">All years</option><option value="issues">Flagged years</option>
-              <option value="people">Directors</option><option value="capital">Funding</option>
-              <option value="loss">Losses</option>
-            </select><i data-icon="down"></i></label>
-            <button id="order" class="btn"><i data-icon="sort"></i><span>Newest first</span></button>
-          </div>
-        </div>
-        <div class="panel" id="years"></div>
-      </section>
-      <div id="printNotes"></div>
-      <footer><span id="disclaimer"></span><span>FY runs April to March · L = lakh · Cr = crore</span></footer>
-    </div>
-    <noscript>Please turn on JavaScript to read the interactive report. <a href="./filings.json">Download the original filings</a></noscript>
-  </main>
-  <dialog id="modal" aria-labelledby="dialogTitle">
-    <div class="dialogHead flex"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close"><i data-icon="close"></i></button></div>
-    <div id="body"></div>
-  </dialog>
-</body>
+      <noscript
+        >Please turn on JavaScript to read the interactive report.
+        <a href="./filings.json">Download the original filings</a></noscript
+      >
+    </main>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <div class="dialogHead flex">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+  </body>
 </html>

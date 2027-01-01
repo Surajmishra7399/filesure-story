@@ -1,67 +1,223 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
-<title>Record FileSure walkthrough</title>
-<link rel="icon" href="./mark.svg">
-<style>
-@font-face{font-family:Inter;src:url(./inter.woff2)}
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 Inter,system-ui;color:#16213a;background:#10162a}
-button,a{cursor:pointer;border:0;border-radius:8px;background:#4744d6;color:white;text-decoration:none;padding:10px 15px;font:inherit;font-weight:550}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,a:focus-visible{outline:3px solid orange}
-iframe{position:fixed;inset:0;border:0;height:100%;width:100%}
-#camera{width:164px;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid white;background:#131b33;box-shadow:0 6px 20px #12214033;transform:scaleX(-1);display:block}
-#bubble{position:fixed;bottom:14px;right:22px;display:grid;justify-items:center;gap:9px;z-index:3}
-#bubble.left{right:auto;left:22px}
-#strip{display:flex;align-items:center;gap:10px;background:#152039;color:white;font-size:13px;padding:6px 9px;border-radius:10px;font-variant-numeric:tabular-nums}
-#strip button{font-size:12px;padding:5px 9px}
-#stop{background:#c42138}#move{background:#37425a}
-#overlay{position:fixed;inset:0;background:#111932a6;display:grid;place-items:center;padding:20px;overflow:auto}
-section{background:white;padding:30px;border-radius:18px;max-width:min(800px,94vw);box-shadow:0 8px 30px #18224426}
-#setup{max-width:540px}
-h1{margin:0 0 14px;line-height:1.2;letter-spacing:-.04em;font-size:25px}
-p,ol{margin:12px 0 18px}li{margin:9px 0}ol{padding-left:21px}
-p{color:#495775;font-size:14px}#status{font-weight:600;color:#4338b2;margin-bottom:0}
-#playback{width:100%;max-height:55vh;background:#131b33}
-#finish{width:min(760px,90vw)}
-[hidden]{display:none!important}
-meter{display:block;width:100%;height:14px}
-.secondary{color:#393b9b;background:#efefff;margin-left:6px}
-@media(max-width:980px){#bubble:not(.live){top:12px;bottom:auto;right:10px}#camera{width:120px}}
-</style>
-</head>
-<body>
-<iframe src="./" title="Interactive company story"></iframe>
-<div id="overlay">
-  <section id="setup">
-    <h1>Record your walkthrough</h1>
-    <p>Use desktop Chrome or Edge. Everything stays on this device. Only the tab you share and your microphone are recorded.</p>
-    <ol>
-      <li>Allow your camera and microphone. Check your face is visible and the sound meter moves when you speak.</li>
-      <li>Choose <strong>Record</strong>, then share <strong>This Tab</strong> (Record FileSure walkthrough). Keep this tab open.</li>
-      <li>Explore the page and talk in your own words. Use <strong>Move</strong> to switch corners. Aim for five minutes. Recording stops by 9:50.</li>
-    </ol>
-    <meter id="level" max="1" min="0" value="0" aria-label="Microphone level" hidden></meter>
-    <button id="setupMedia">Check camera &amp; mic</button>
-    <button id="record" hidden>Record</button>
-    <button id="cancel" class="secondary" hidden>Turn off</button>
-    <p id="status" role="status"></p>
-  </section>
-  <section id="finish" hidden>
-    <h1>Review your walkthrough</h1>
-    <video id="playback" controls playsinline></video>
-    <p id="result"></p>
-    <p>Check your face, voice and the project are clear. Save the video, then upload it to YouTube as unlisted or share it with anyone who has the link on Drive. Test the link signed out.</p>
-    <a id="save" download>Save video</a><button id="again" class="secondary">New take</button>
-  </section>
-</div>
-<div id="bubble" hidden>
-  <video id="camera" autoplay playsinline muted></video>
-  <div id="strip" hidden><span id="timer">00:00</span><button id="move">Move</button><button id="stop">Stop</button></div>
-</div>
-<script type="module" src="./record.js"></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Record FileSure walkthrough</title>
+    <link rel="icon" href="./mark.svg" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url(./inter.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.55 Inter,
+          system-ui;
+        color: #16213a;
+        background: #10162a;
+      }
+      button,
+      a {
+        cursor: pointer;
+        border: 0;
+        border-radius: 8px;
+        background: #4744d6;
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        font: inherit;
+        font-weight: 550;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid orange;
+      }
+      iframe {
+        position: fixed;
+        inset: 0;
+        border: 0;
+        height: 100%;
+        width: 100%;
+      }
+      #camera {
+        width: 164px;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid white;
+        background: #131b33;
+        box-shadow: 0 6px 20px #12214033;
+        transform: scaleX(-1);
+        display: block;
+      }
+      #bubble {
+        position: fixed;
+        bottom: 14px;
+        right: 22px;
+        display: grid;
+        justify-items: center;
+        gap: 9px;
+        z-index: 3;
+      }
+      #bubble.left {
+        right: auto;
+        left: 22px;
+      }
+      #strip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #152039;
+        color: white;
+        font-size: 13px;
+        padding: 6px 9px;
+        border-radius: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+      #strip button {
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+      #stop {
+        background: #c42138;
+      }
+      #move {
+        background: #37425a;
+      }
+      #overlay {
+        position: fixed;
+        inset: 0;
+        background: #111932a6;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        overflow: auto;
+      }
+      section {
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        max-width: min(800px, 94vw);
+        box-shadow: 0 8px 30px #18224426;
+      }
+      #setup {
+        max-width: 540px;
+      }
+      h1 {
+        margin: 0 0 14px;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        font-size: 25px;
+      }
+      p,
+      ol {
+        margin: 12px 0 18px;
+      }
+      li {
+        margin: 9px 0;
+      }
+      ol {
+        padding-left: 21px;
+      }
+      p {
+        color: #495775;
+        font-size: 14px;
+      }
+      #status {
+        font-weight: 600;
+        color: #4338b2;
+        margin-bottom: 0;
+      }
+      #playback {
+        width: 100%;
+        max-height: 55vh;
+        background: #131b33;
+      }
+      #finish {
+        width: min(760px, 90vw);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      meter {
+        display: block;
+        width: 100%;
+        height: 14px;
+      }
+      .secondary {
+        color: #393b9b;
+        background: #efefff;
+        margin-left: 6px;
+      }
+      @media (max-width: 980px) {
+        #bubble:not(.live) {
+          top: 12px;
+          bottom: auto;
+          right: 10px;
+        }
+        #camera {
+          width: 120px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <iframe src="./" title="Interactive company story"></iframe>
+    <div id="overlay">
+      <section id="setup">
+        <h1>Record your walkthrough</h1>
+        <p>
+          Use desktop Chrome or Edge. Everything stays on this device. Only the tab you share and your
+          microphone are recorded.
+        </p>
+        <ol>
+          <li>
+            Allow your camera and microphone. Check your face is visible and the sound meter moves when
+            you speak.
+          </li>
+          <li>
+            Choose <strong>Record</strong>, then share <strong>This Tab</strong> (Record FileSure
+            walkthrough). Keep this tab open.
+          </li>
+          <li>
+            Explore the page and talk in your own words. Use <strong>Move</strong> to switch corners. Aim
+            for five minutes. Recording stops by 9:50.
+          </li>
+        </ol>
+        <meter id="level" max="1" min="0" value="0" aria-label="Microphone level" hidden></meter>
+        <button id="setupMedia">Check camera &amp; mic</button>
+        <button id="record" hidden>Record</button>
+        <button id="cancel" class="secondary" hidden>Turn off</button>
+        <p id="status" role="status"></p>
+      </section>
+      <section id="finish" hidden>
+        <h1>Review your walkthrough</h1>
+        <video id="playback" controls playsinline></video>
+        <p id="result"></p>
+        <p>
+          Check your face, voice and the project are clear. Save the video, then upload it to YouTube as
+          unlisted or share it with anyone who has the link on Drive. Test the link signed out.
+        </p>
+        <a id="save" download>Save video</a><button id="again" class="secondary">New take</button>
+      </section>
+    </div>
+    <div id="bubble" hidden>
+      <video id="camera" autoplay playsinline muted></video>
+      <div id="strip" hidden>
+        <span id="timer">00:00</span><button id="move">Move</button><button id="stop">Stop</button>
+      </div>
+    </div>
+    <script type="module" src="./record.js"></script>
+  </body>
+</html>
