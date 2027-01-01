@@ -15,7 +15,7 @@ const assert = require('node:assert/strict')
       errors.push(e.message)
     })
     const local = !process.argv.includes('--live')
-    const base = local ? 'https://story.test/' : 'https://surajmishra7399.github.io/filesure-story/'
+    const base = local ? 'https://story.test/' : 'https://filesure-story-psi.vercel.app/'
     if (local)
       await page.route('https://story.test/**', (route) =>
         route.fulfill({

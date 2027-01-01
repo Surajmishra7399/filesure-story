@@ -1,6 +1,6 @@
 # A company’s story
 
-[Read the live report](https://surajmishra7399.github.io/filesure-story/) · [Original filings](docs/filings.json)
+[Read the live report on Vercel](https://filesure-story-psi.vercel.app/) · [GitHub Pages mirror](https://surajmishra7399.github.io/filesure-story/) · [Original filings](docs/filings.json)
 
 [Review prompts and test evidence](review/README.md) includes the phone chart before and after a missed warning label was fixed.
 
@@ -50,7 +50,7 @@ The default browser test serves the checked-out files through Playwright request
 
 ## Design and implementation
 
-GitHub Pages serves [docs](docs) from the main branch. The application runs entirely in the browser. There is no server-side processing, analytics, external font request or AI inference at runtime.
+Vercel serves a static deployment of [docs](docs). GitHub Pages mirrors that directory from the main branch. After changing the site, redeploy the contents of `docs` to Vercel separately. The application runs entirely in the browser. There is no server-side processing, analytics, external font request or AI inference at runtime.
 
 1. [model.js](docs/model.js) validates rows, groups duplicate IDs, sorts dates, resolves revisions, builds a continuous range of fiscal years and attaches data notes.
 2. [story.js](docs/story.js) produces deterministic headlines and summaries from the selected accounts and events.
@@ -61,6 +61,6 @@ The importer expects a company name and a filings array matching the [sample](do
 
 [Data tests](tests/model.test.js) assert all supplied financial figures, date handling, duplicate and revision rules, missing data, contradictory loans, loss signs, disputed units and failure cases. [Browser tests](tests/browser.cjs) exercise seven viewport widths, interactions, replacement data and simulated recording.
 
-The optional [walkthrough recorder](https://surajmishra7399.github.io/filesure-story/record.html) embeds the live report in a separate page. It asks for camera, microphone and tab sharing only on user action. It creates a local video for review and download. It has no upload endpoint.
+The optional [walkthrough recorder](https://filesure-story-psi.vercel.app/record.html) embeds the live report in a separate page. It asks for camera, microphone and tab sharing only on user action. It creates a local video for review and download. It has no upload endpoint.
 
 Inter is self-hosted under the [SIL Open Font License](docs/inter-license.txt). The packaging illustration and icons are SVGs drawn for this project.
