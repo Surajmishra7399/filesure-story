@@ -2,6 +2,8 @@
 
 [Read the live report](https://surajmishra7399.github.io/filesure-story/) · [Original filings](docs/filings.json)
 
+[Review prompts and test evidence](review/README.md) includes the phone chart before and after a missed warning label was fixed.
+
 Tarangini Packaging Private Limited started with ₹1 lakh in capital. It lost ₹3.10 lakh in its first reporting year and earned ₹1.02 crore on ₹11.25 crore of revenue in 2024–25. The company and figures are fictional.
 
 ## Explore the report

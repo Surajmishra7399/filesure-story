@@ -54,11 +54,16 @@ const assert = require('node:assert/strict')
     assert.match(await text('#body pre'), /Arvind Rao/)
     await click('#close')
     await page.selectOption('#filter', 'all')
-    await page.setViewportSize({ width: 320, height: 800 })
-    await page.waitForTimeout(130)
-    assert.match(await text('#graph'), /24/)
     for (const width of [320, 390, 415, 768, 825, 1024, 1366]) {
       await page.setViewportSize({ width, height: 800 })
+      await page.waitForFunction(() => {
+        const plot = document.querySelector('#plot')
+        return plot.querySelector('svg')?.viewBox.baseVal.width === plot.clientWidth
+      })
+      // The latest-period heading also contains "24". Check the flagged axis label itself.
+      const flags = await page.locator('#plot text.flagText').allTextContents()
+      assert.equal(flags.length, 1, 'The FY24 warning label must be present at width ' + width)
+      assert.match(flags[0], /^(?:FY|’)24$/)
       assert.equal(await page.evaluate(() => document.body.scrollWidth), width)
     }
     await page.setViewportSize({ width: 320, height: 800 })
