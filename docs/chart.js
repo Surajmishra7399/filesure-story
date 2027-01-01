@@ -64,7 +64,8 @@ export function chart(story,showNotes) {
     const stride=(right-left)/Math.max(1,years.length-1)
     const x=i=>years.length>1?left+i*stride:(left+right)/2
     const y=v=>12+(max-v)/(max-min)*(bottom-12)
-    const skip=Math.max(1,Math.ceil((small?36:46)/stride))
+  const compact=small && stride<35
+  const skip=Math.max(1,Math.ceil((compact?20:small?34:46)/stride))
     const parts=[`<defs>${series.map(key=>`<linearGradient id="fill-${key}" x2="0" y2="1"><stop stop-color="var(--${key})" stop-opacity=".17"/><stop offset="1" stop-color="var(--${key})" stop-opacity=".012"/></linearGradient>`).join('')}
        <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v6" stroke="#dde1eb" stroke-width="2"/></pattern></defs>`]
     ticks.forEach(v=>parts.push(`<text x="${left-11}" y="${y(v)+4}" text-anchor="end">${tickLabel(v)}</text><path d="M${left} ${y(v)}H${right}" stroke="${v===0?'#bfc7db':'#e0e4ef'}" stroke-dasharray="${v===0?'0':'3 4'}"/>`))
@@ -75,7 +76,7 @@ export function chart(story,showNotes) {
         parts.push(`<rect x="${px-width/2}" y="10" width="${width}" height="${bottom-10}" rx="4" fill="url(#stripe)"/>`)
       }
       if (i===years.length-1 || (i%skip===0 && i<=years.length-1-skip))
-        parts.push(`<text x="${px}" y="${h-5}" text-anchor="middle" class="${item.suspect?'flagText':''}">${shortFY(item.year)}</text>`)
+        parts.push(`<text x="${px}" y="${h-5}" text-anchor="middle" class="${item.suspect?'flagText':''}">${compact?'’'+shortFY(item.year).slice(2):shortFY(item.year)}</text>`)
     })
     for (const key of series.filter(k=>fields.has(k))) {
       const line=`var(--${key})`

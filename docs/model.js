@@ -140,7 +140,7 @@ export function buildStory(data) {
     rows.push(row)
   }
   required(rows.length, 'No usable filings. Check IDs, dates, financial years, forms and amounts.' + (skipped.length ? ' ' + skipped[0] : ''))
-  if (converted) add('Date formats', `Converted ${converted} date(s) to YYYY-MM-DD. Day/month/year dates are read explicitly. Financial years run April to March. Accounts and returns use their stated year even when filed later.`)
+  if (converted) add('Date formats', `Converted ${converted} filing date${converted===1?'':'s'} from DD/MM/YYYY to YYYY-MM-DD. Financial years run April to March. Accounts and returns use their stated year even when filed later.`)
   if (skipped.length) add('Excluded rows', skipped.join(' · '),null,true)
   rows.sort(byDate)
   const units = new Set(rows.filter(r=>r.form==='Accounts').map(r=>r.raw.unit))

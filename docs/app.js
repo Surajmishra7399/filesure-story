@@ -139,8 +139,9 @@ function render(data,isSample) {
     `<span>${icon('clock')}${years.length} financial year${years.length===1?'':'s'}</span><span>${icon('file')}${rows.length} unique filing${rows.length===1?'':'s'}</span>`
   $('noteCount').textContent=story.notes.length
   const [title,body]=overview(story)
-  $('briefTitle').textContent=title
-  $('summary').textContent=body
+  const noBreak=text=>text.replace(/(\d) (Cr|L)\b/g,'$1\u00a0$2').replaceAll('–','\u2060–\u2060')
+  $('briefTitle').textContent=noBreak(title)
+  $('summary').textContent=noBreak(body)
   $('disclaimer').textContent=story.disclaimer || 'User-provided filings'
   $('filter').value='all'
   $('loading').hidden=true
