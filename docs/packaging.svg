@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 170" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8484fa"/><stop offset="1" stop-color="#6265de"/></linearGradient>
+    <linearGradient id="belt"><stop stop-color="#3f44b9"/><stop offset=".5" stop-color="#6267db"/><stop offset="1" stop-color="#3b3ba8"/></linearGradient>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle r=".75" cx="2" cy="2" fill="#c4cdff"/></pattern>
+    <pattern id="rollers" width="22" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <circle cx="11" cy="9.5" r="6.7" fill="#4045b9" stroke="#b5bcff"/>
+      <circle cx="11" cy="9.5" r="2" fill="#abb7ff"/>
+    </pattern>
+    <g id="carton" stroke="#d8e0ff" stroke-width="1.35">
+      <path fill="#9ea7ff" d="M0 0l59-24 72 23-62 28z"/>
+      <path fill="url(#side)" d="M0 0l69 27v68L0 66z"/>
+      <path fill="#4748b6" d="M69 27l62-28v69L69 95z"/>
+      <path fill="#fff0c0" stroke="none" d="M23-9.4l14-5.7 71 24.5-15 6.8z"/>
+      <path fill="#ffd887" stroke="none" d="M93 16l15-6.8v25L93 41z"/>
+      <path fill="#d6deff" stroke="none" d="M9 18l23 9v14L9 32z"/>
+      <path d="M13 23l14 5m-14-1l7 2.8" stroke="#5657cc"/>
+      <path d="M105 68l18-8m-14 2V50m-4 6l4-6 4 3m6 5V46m-4 6l4-6 4 3"/>
+      <path stroke-width="1" d="M42 64v10m3-9v10m4-8v10m3-9v10m2-9v10m4-8v10m2-9v10"/>
+    </g>
+    <path id="cloud" d="M0 0h83m-75 0c0-6 6-10 12-9 5-16 28-16 34-2 8-4 18 2 18 11m-46 6h29"/>
+  </defs>
+  <circle cx="348" cy="98" r="89" fill="url(#dots)" opacity=".38"/>
+  <g stroke="#a7b3ff" opacity=".52" stroke-width="1.1">
+    <use href="#cloud" x="36" y="42"/><use href="#cloud" transform="translate(367 29) scale(.68)"/>
+    <path d="M0 96h24V55h8l3 41h9V77l31-14v14l31-14v14l31-14v58M0 115h107m-98-13h6v6H9zm38-19h10v9H47zm18 0h10v9H65zm18 0h10v9H83zM316 95V62h23v33m6-7V50h8V38h7v12h8v32m8-10V56h13v9h9V48h12v18h13V40h8v17h12v24m6-20V30h7v32"/>
+    <path d="M117 45l22-5-6 7zm16 2l6-7m-22 5c-23 4-20 14-36 13s-21-9-11-11" stroke-dasharray="3 4"/>
+    <path d="M181 21h10m-5-5v10m136 1h8m-4-4v8M16 20h6m-3-3v6m221-5h7m-3-4v8"/>
+  </g>
+  <path d="M-12 163L490 56v121H-12z" fill="#3535a6"/>
+  <g transform="translate(-26 155) rotate(-12)">
+    <path d="M0 0h560l-56-40H-55z" fill="url(#belt)" stroke="#b5bfff"/>
+    <path d="M10-40L66 0m-30-40L92 0m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40m-30-40l56 40" stroke="#949ef6"/>
+    <path d="M0 0h560v25H0z" fill="#676ee2" stroke="#c7cdff"/>
+    <path d="M0 3h560v19H0z" fill="url(#rollers)" style="transform:translateY(-3px)" />
+    <path d="M0 30h560M350 25v63h16V25m80 0v64h16V25" stroke="#8e96ef"/>
+  </g>
+  <use href="#carton" transform="translate(84 80) scale(.64)"/>
+  <use href="#carton" transform="translate(192 35) scale(.91)"/>
+  <use href="#carton" transform="translate(357 44) scale(.56)"/>
+</svg>
